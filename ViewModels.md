@@ -53,7 +53,6 @@ public ActionResult Login(AuthLogin form)`
     `{`
         `ModelState.AddModelError("Username", "Username or password isn't correct");`
          `return View(form);`
-     `}`
-            
+     `}`   
  `return Content("The form is valid");`
 `}`
