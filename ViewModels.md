@@ -44,16 +44,16 @@ In the ViewModels c# file (e.g. ViewModels->Auth.cs) Data Annotation can be used
 In the controller (like AuthController.cs) you can have multiple methods, and using [HttpPost], etc. explicitly tells ASP.NET which method to use. So adding a new `public ActionResult Method(xxx)` method we can do validation on the Required data annotation above, e.g.:
 
 `[HttpPost] // explicitly directs POST here`
-        `public ActionResult Login(AuthLogin form)`
-        `{`
-            `if (!ModelState.IsValid)`
-                `return View(form);`
+public ActionResult Login(AuthLogin form)`
+`{`
+ `if (!ModelState.IsValid)`
+    `return View(form);`
 
-            `if (form.Username != "Claus")`
-            `{`
-                `ModelState.AddModelError("Username", "Username or password isn't correct");`
-                `return View(form);`
-            `}`
+    `if (form.Username != "Claus")`
+    `{`
+        `ModelState.AddModelError("Username", "Username or password isn't correct");`
+         `return View(form);`
+     `}`
             
-            `return Content("The form is valid");`
-        `}`
+ `return Content("The form is valid");`
+`}`
